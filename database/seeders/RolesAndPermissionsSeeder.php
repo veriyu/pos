@@ -12,38 +12,27 @@ class RolesAndPermissionsSeeder extends Seeder
     {
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
+        // ─────────────────────────────────────────────────────
+        // Define all permissions
+        // ─────────────────────────────────────────────────────
         $permissions = [
-            // Raw Materials
-            'raw_materials.view',
-            'raw_materials.create',
-            'raw_materials.update',
-            'raw_materials.delete',
-            'raw_materials.adjust',
+            // Master Data
+            'master.view', 'master.create', 'master.update', 'master.delete',
 
-            // Products
-            'products.view',
-            'products.create',
-            'products.update',
-            'products.delete',
+            // Finance Module
+            'finance.view', 'finance.create', 'finance.update', 'finance.delete',
 
-            // Cash Registers
-            'cash_registers.view_own',
-            'cash_registers.view_all',
-            'cash_registers.open',
-            'cash_registers.close',
+            // Purchasing Module
+            'purchasing.view', 'purchasing.create', 'purchasing.update', 'purchasing.delete',
 
-            // Transactions
-            'transactions.view_own',
-            'transactions.view_all',
-            'transactions.create',
-            'transactions.void',
+            // Sales Module (Kasir)
+            'sales.view', 'sales.create', 'sales.update', 'sales.delete',
 
             // Reports
-            'reports.daily_sales',
-            'reports.daily_register',
-            'reports.daily_sold_products',
+            'reports.view',
 
-            // Users
+            // Settings & Users
+            'settings.manage',
             'users.manage',
         ];
 
@@ -52,43 +41,32 @@ class RolesAndPermissionsSeeder extends Seeder
         }
 
         // ─────────────────────────────────────────────────────
-        // Roles
+        // Define Roles & Assign Permissions
         // ─────────────────────────────────────────────────────
 
-        $superAdmin = Role::firstOrCreate(['name' => 'super_admin']);
-        $superAdmin->syncPermissions(Permission::all());
+        $super_admin = Role::firstOrCreate(['name' => 'super_admin']);
+        $super_admin->syncPermissions(Permission::all());
 
         $owner = Role::firstOrCreate(['name' => 'owner']);
-        $owner->syncPermissions([
-            'raw_materials.view', 'raw_materials.create', 'raw_materials.update',
-            'raw_materials.delete', 'raw_materials.adjust',
-            'products.view', 'products.create', 'products.update', 'products.delete',
-            'cash_registers.view_own', 'cash_registers.view_all',
-            'cash_registers.open', 'cash_registers.close',
-            'transactions.view_own', 'transactions.view_all',
-            'transactions.create', 'transactions.void',
-            'reports.daily_sales', 'reports.daily_register', 'reports.daily_sold_products',
+        $owner->syncPermissions(Permission::all()); // Assuming Owner has full access like Admin
+
+        $finance = Role::firstOrCreate(['name' => 'finance']);
+        $finance->syncPermissions([
+            'finance.view', 'finance.create', 'finance.update', 'finance.delete',
+            'reports.view',
+            'master.view', // Can view master data (e.g. accounts, products)
+        ]);
+
+        $purchasing = Role::firstOrCreate(['name' => 'purchasing']);
+        $purchasing->syncPermissions([
+            'purchasing.view', 'purchasing.create', 'purchasing.update', 'purchasing.delete',
+            'master.view', // View products/materials
         ]);
 
         $cashier = Role::firstOrCreate(['name' => 'cashier']);
         $cashier->syncPermissions([
-            'products.view',
-            'cash_registers.view_own', 'cash_registers.open', 'cash_registers.close',
-            'transactions.view_own', 'transactions.create',
-        ]);
-
-        $supervisor = Role::firstOrCreate(['name' => 'supervisor']);
-        $supervisor->syncPermissions([
-            'products.view',
-            'cash_registers.view_own', 'cash_registers.open', 'cash_registers.close',
-            'transactions.view_own', 'transactions.create', 'transactions.void',
-        ]);
-
-        $stockManager = Role::firstOrCreate(['name' => 'stock_manager']);
-        $stockManager->syncPermissions([
-            'raw_materials.view', 'raw_materials.create',
-            'raw_materials.update', 'raw_materials.delete', 'raw_materials.adjust',
-            'products.view',
+            'sales.view', 'sales.create', 'sales.update', 'sales.delete',
+            'master.view', // View products
         ]);
     }
 }

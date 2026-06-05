@@ -24,7 +24,7 @@ return new class extends Migration
 
         // Create default branch if none exists
         $defaultBranchId = DB::table('branches')->insertGetId([
-            'name' => 'KOPI KOPERASI SYARIAH',
+            'name' => 'BRANCH 1',
             'code' => 'KKS',
             'address' => 'Kantor Pusat Koperasi, Lantai 1',
             'phone' => '021-1234567',

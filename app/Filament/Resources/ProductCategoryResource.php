@@ -14,7 +14,13 @@ class ProductCategoryResource extends Resource
 {
     protected static ?string $model = ProductCategory::class;
     protected static ?string $navigationIcon  = 'heroicon-o-tag';
-    protected static ?string $navigationGroup = 'Katalog';
+    protected static ?string $navigationGroup = 'Master Data';
+    
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole(['super_admin', 'owner', 'purchasing', 'cashier', 'finance']);
+    }
+
     protected static ?string $navigationLabel = 'Kategori';
     protected static ?int    $navigationSort  = 2;
 
@@ -58,3 +64,4 @@ class ProductCategoryResource extends Resource
         ];
     }
 }
+

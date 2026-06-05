@@ -8,5 +8,11 @@ use Filament\Resources\Pages\CreateRecord;
 class CreatePurchase extends CreateRecord
 {
     protected static string $resource = PurchaseResource::class;
+
+    protected function handleRecordCreation(array $data): \Illuminate\Database\Eloquent\Model
+    {
+        $service = app(\App\Services\PurchaseService::class);
+        return $service->create($data, auth()->user());
+    }
 }
 ?>

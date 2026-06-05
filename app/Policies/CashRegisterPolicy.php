@@ -17,7 +17,6 @@ class CashRegisterPolicy
         if ($user->hasAnyRole(['super_admin', 'owner'])) {
             return true;
         }
-
         return $user->id === $register->user_id;
     }
 
@@ -31,16 +30,6 @@ class CashRegisterPolicy
         if ($user->hasAnyRole(['super_admin', 'owner'])) {
             return true;
         }
-
-        return $user->id === $register->user_id;
-    }
-
-    public function close(User $user, CashRegister $register): bool
-    {
-        if ($user->hasAnyRole(['super_admin', 'owner'])) {
-            return true;
-        }
-
         return $user->id === $register->user_id;
     }
 
@@ -49,3 +38,4 @@ class CashRegisterPolicy
         return $user->hasRole('super_admin');
     }
 }
+

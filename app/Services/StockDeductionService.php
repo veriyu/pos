@@ -25,8 +25,6 @@ class StockDeductionService
 
         $requirements = $this->aggregateRequirements($transaction);
 
-        $this->assertSufficiency($requirements, $branchId);
-
         foreach ($requirements as $rawMaterialId => $required) {
             $pivot = DB::table('branch_raw_material')
                 ->where('branch_id', $branchId)
@@ -62,6 +60,12 @@ class StockDeductionService
                     'updated_at' => now(),
                 ]);
 
+            $isNegative = bccomp($qtyAfter, '0.0000', 4) < 0;
+            $notes = "Auto-deducted for {$transaction->invoice_number}";
+            if ($isNegative) {
+                $notes .= " (Negative Balance Warning)";
+            }
+
             StockMovement::create([
                 'raw_material_id' => $rawMaterialId,
                 'branch_id'       => $branchId,
@@ -72,7 +76,7 @@ class StockDeductionService
                 'qty_before'      => $qtyBefore,
                 'qty_after'       => $qtyAfter,
                 'reason_category' => 'sale',
-                'notes'           => "Auto-deducted for {$transaction->invoice_number}",
+                'notes'           => $notes,
                 'created_by'      => $actorId,
             ]);
         }

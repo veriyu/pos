@@ -30,7 +30,15 @@ class PurchaseResource extends Resource
 {
     protected static ?string $model = Purchase::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-shopping-cart';
+    protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
+    protected static ?string $navigationGroup = 'Pembelian';
+    protected static ?string $navigationLabel = 'Daftar Pembelian';
+    protected static ?int $navigationSort = 2;
+
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole(['super_admin', 'owner', 'purchasing']);
+    }
 
     public static function form(Form $form): Form
     {
@@ -49,7 +57,6 @@ class PurchaseResource extends Resource
                     ->required(),
 
                 Repeater::make('items')
-                    ->relationship('items')
                     ->label('Item Pembelian')
                     ->schema([
                         Select::make('raw_material_id')
@@ -92,11 +99,10 @@ class PurchaseResource extends Resource
             ])
             ->filters([])
             ->actions([
-                EditAction::make(),
-                DeleteAction::make(),
+                Tables\Actions\ViewAction::make(),
             ])
             ->bulkActions([
-                DeleteBulkAction::make(),
+                // Disabled bulk actions to prevent mass deletion
             ]);
     }
 
@@ -105,9 +111,9 @@ class PurchaseResource extends Resource
         return [
             'index' => Pages\ListPurchases::route('/'),
             'create' => Pages\CreatePurchase::route('/create'),
-            'edit' => Pages\EditPurchase::route('/{record}/edit'),
         ];
     }
 }
 
 ?>
+

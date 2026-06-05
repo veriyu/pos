@@ -8,6 +8,9 @@ use App\Models\JournalEntryItem;
 use App\Models\CashRegister;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
+use App\Models\Purchase;
+use App\Models\PurchaseReturn;
+use App\Models\Setting;
 use App\Enums\TransactionStatus;
 use Illuminate\Support\Facades\DB;
 use Exception;
@@ -75,30 +78,19 @@ class AccountingService
             }
         }
 
-        // Retrieve COA accounts
-        $kasAccount = Account::where('code', '1101')->first();
-        $qrisAccount = Account::where('code', '1102')->first();
-        $cardAccount = Account::where('code', '1103')->first();
-        $persediaanAccount = Account::where('code', '1201')->first();
-        $ppnAccount = Account::where('code', '2101')->first();
-        $penjualanAccount = Account::where('code', '4101')->first();
-        $hppAccount = Account::where('code', '5101')->first();
-        $bebanSelisihAccount = Account::where('code', '5201')->first();
-        $pendapatanSelisihAccount = Account::where('code', '6101')->first();
+        // Retrieve COA accounts dynamically from Settings
+        $kasAccountId = Setting::getValue('coa_cash');
+        $qrisAccountId = Setting::getValue('coa_qris');
+        $cardAccountId = Setting::getValue('coa_card');
+        $persediaanAccountId = Setting::getValue('coa_inventory');
+        $ppnAccountId = Setting::getValue('coa_tax');
+        $penjualanAccountId = Setting::getValue('coa_revenue');
+        $hppAccountId = Setting::getValue('coa_cogs');
+        $bebanSelisihAccountId = Setting::getValue('coa_variance_loss');
+        $pendapatanSelisihAccountId = Setting::getValue('coa_variance_gain');
 
-        if (!$kasAccount || !$penjualanAccount || !$hppAccount || !$persediaanAccount) {
-            // Self-healing: Seed the accounts automatically if they are missing
-            (new \Database\Seeders\AccountSeeder())->run();
-            
-            $kasAccount = Account::where('code', '1101')->first();
-            $qrisAccount = Account::where('code', '1102')->first();
-            $cardAccount = Account::where('code', '1103')->first();
-            $persediaanAccount = Account::where('code', '1201')->first();
-            $ppnAccount = Account::where('code', '2101')->first();
-            $penjualanAccount = Account::where('code', '4101')->first();
-            $hppAccount = Account::where('code', '5101')->first();
-            $bebanSelisihAccount = Account::where('code', '5201')->first();
-            $pendapatanSelisihAccount = Account::where('code', '6101')->first();
+        if (!$kasAccountId || !$penjualanAccountId || !$hppAccountId || !$persediaanAccountId) {
+            throw new Exception("Master COA Mapping belum disetting sepenuhnya. Harap atur di menu Mapping COA.");
         }
 
         // 3. Create the journal entry header
@@ -126,7 +118,7 @@ class AccountingService
         if ($netCashDebit > 0) {
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $kasAccount->id,
+                'account_id' => $kasAccountId,
                 'debit' => $netCashDebit,
                 'credit' => 0,
             ]);
@@ -134,7 +126,7 @@ class AccountingService
             // CREDIT: Kas Di Tangan (if net decrease)
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $kasAccount->id,
+                'account_id' => $kasAccountId,
                 'debit' => 0,
                 'credit' => abs($netCashDebit),
             ]);
@@ -144,7 +136,7 @@ class AccountingService
         if ($qrisPayments > 0) {
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $qrisAccount->id,
+                'account_id' => $qrisAccountId,
                 'debit' => $qrisPayments,
                 'credit' => 0,
             ]);
@@ -154,7 +146,7 @@ class AccountingService
         if ($cardPayments > 0) {
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $cardAccount->id,
+                'account_id' => $cardAccountId,
                 'debit' => $cardPayments,
                 'credit' => 0,
             ]);
@@ -165,7 +157,7 @@ class AccountingService
             // DEBIT: Beban Selisih Kas (kasir tekor)
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $bebanSelisihAccount->id,
+                'account_id' => $bebanSelisihAccountId,
                 'debit' => abs($cashDifference),
                 'credit' => 0,
             ]);
@@ -173,7 +165,7 @@ class AccountingService
             // CREDIT: Pendapatan Selisih Kas (kasir lebih)
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $pendapatanSelisihAccount->id,
+                'account_id' => $pendapatanSelisihAccountId,
                 'debit' => 0,
                 'credit' => $cashDifference,
             ]);
@@ -184,7 +176,7 @@ class AccountingService
         if ($netSales > 0) {
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $penjualanAccount->id,
+                'account_id' => $penjualanAccountId,
                 'debit' => 0,
                 'credit' => $netSales,
             ]);
@@ -194,7 +186,7 @@ class AccountingService
         if ($tax > 0) {
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $ppnAccount->id,
+                'account_id' => $ppnAccountId,
                 'debit' => 0,
                 'credit' => $tax,
             ]);
@@ -204,14 +196,14 @@ class AccountingService
         if ($hppTotal > 0) {
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $hppAccount->id,
+                'account_id' => $hppAccountId,
                 'debit' => $hppTotal,
                 'credit' => 0,
             ]);
 
             JournalEntryItem::create([
                 'journal_entry_id' => $journal->id,
-                'account_id' => $persediaanAccount->id,
+                'account_id' => $persediaanAccountId,
                 'debit' => 0,
                 'credit' => $hppTotal,
             ]);
@@ -219,4 +211,152 @@ class AccountingService
 
         return $journal;
     }
+
+    /**
+     * Generate journal entry for a Purchase.
+     * 
+     * @param \App\Models\Purchase $purchase
+     * @return JournalEntry
+     */
+    public function generateJournalForPurchase(\App\Models\Purchase $purchase): JournalEntry
+    {
+        // Calculate total purchase value
+        $totalValue = 0;
+        foreach ($purchase->items as $item) {
+            $totalValue += $item->qty * $item->cost_per_unit;
+        }
+
+        if ($totalValue <= 0) {
+            throw new Exception("Purchase total value cannot be zero.");
+        }
+
+        $kasAccountId = Setting::getValue('coa_cash');
+        $persediaanAccountId = Setting::getValue('coa_inventory');
+
+        if (!$kasAccountId || !$persediaanAccountId) {
+            throw new Exception("Master COA Mapping belum disetting sepenuhnya (Kas / Persediaan).");
+        }
+
+        $journal = JournalEntry::create([
+            'reference_number' => 'JV-PUR-' . $purchase->id . '-' . date('YmdHis'),
+            'entry_date' => $purchase->created_at ?? now(),
+            'description' => 'Pembelian Bahan Baku dari ' . ($purchase->supplier->name ?? 'Supplier'),
+            'sourceable_id' => $purchase->id,
+            'sourceable_type' => \App\Models\Purchase::class,
+            'user_id' => $purchase->user_id,
+            'branch_id' => $purchase->branch_id,
+        ]);
+
+        // DEBIT: Persediaan Barang Dagang
+        JournalEntryItem::create([
+            'journal_entry_id' => $journal->id,
+            'account_id' => $persediaanAccountId,
+            'debit' => $totalValue,
+            'credit' => 0,
+        ]);
+
+        // CREDIT: Kas Besar
+        JournalEntryItem::create([
+            'journal_entry_id' => $journal->id,
+            'account_id' => $kasAccountId,
+            'debit' => 0,
+            'credit' => $totalValue,
+        ]);
+
+        return $journal;
+    }
+
+    /**
+     * Generate journal entry for a Purchase Return.
+     * 
+     * @param \App\Models\PurchaseReturn $return
+     * @return JournalEntry
+     */
+    public function generateJournalForPurchaseReturn(\App\Models\PurchaseReturn $return): JournalEntry
+    {
+        // Calculate total return value
+        $totalValue = 0;
+        foreach ($return->items as $item) {
+            $totalValue += $item->qty * $item->cost_per_unit;
+        }
+
+        if ($totalValue <= 0) {
+            throw new Exception("Purchase return total value cannot be zero.");
+        }
+
+        $kasAccountId = Setting::getValue('coa_cash');
+        $persediaanAccountId = Setting::getValue('coa_inventory');
+
+        if (!$kasAccountId || !$persediaanAccountId) {
+            throw new Exception("Master COA Mapping belum disetting sepenuhnya (Kas / Persediaan).");
+        }
+
+        $journal = JournalEntry::create([
+            'reference_number' => 'JV-PRT-' . $return->id . '-' . date('YmdHis'),
+            'entry_date' => $return->created_at ?? now(),
+            'description' => 'Retur Pembelian ke ' . ($return->supplier->name ?? 'Supplier'),
+            'sourceable_id' => $return->id,
+            'sourceable_type' => \App\Models\PurchaseReturn::class,
+            'user_id' => $return->user_id,
+            'branch_id' => $return->branch_id,
+        ]);
+
+        // DEBIT: Kas Besar (Refund)
+        JournalEntryItem::create([
+            'journal_entry_id' => $journal->id,
+            'account_id' => $kasAccountId,
+            'debit' => $totalValue,
+            'credit' => 0,
+        ]);
+
+        // CREDIT: Persediaan Barang Dagang
+        JournalEntryItem::create([
+            'journal_entry_id' => $journal->id,
+            'account_id' => $persediaanAccountId,
+            'debit' => 0,
+            'credit' => $totalValue,
+        ]);
+
+        return $journal;
+    }
+    /**
+     * Create a manual journal entry with mandatory fields and optional linked Purchase or PurchaseReturn.
+     *
+     * @param array $data Must contain 'entry_date', 'description', 'items' (array of ['account_id','debit','credit']).
+     *                     Optional 'purchase_id' or 'purchase_return_id' to link sourceable.
+     * @return \App\Models\JournalEntry
+     */
+    public function createJournalEntry(array $data): JournalEntry
+    {
+        // Determine sourceable relationship
+        $sourceableId = $data['purchase_id'] ?? $data['purchase_return_id'] ?? null;
+        $sourceableType = null;
+        if (!empty($data['purchase_id'])) {
+            $sourceableType = Purchase::class;
+        } elseif (!empty($data['purchase_return_id'])) {
+            $sourceableType = PurchaseReturn::class;
+        }
+
+        $journal = JournalEntry::create([
+            'reference_number' => 'JV-MANUAL-' . date('YmdHis'),
+            'entry_date'       => $data['entry_date'],
+            'description'      => $data['description'],
+            'sourceable_id'    => $sourceableId,
+            'sourceable_type'  => $sourceableType,
+            'user_id'          => auth()->id() ?? null,
+            'branch_id'        => null,
+        ]);
+
+        foreach ($data['items'] as $item) {
+            JournalEntryItem::create([
+                'journal_entry_id' => $journal->id,
+                'account_id'      => $item['account_id'],
+                'debit'           => $item['debit'] ?? 0,
+                'credit'          => $item['credit'] ?? 0,
+            ]);
+        }
+
+        return $journal;
+    }
+
 }

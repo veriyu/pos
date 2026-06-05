@@ -2,34 +2,34 @@
 
 namespace App\Policies;
 
-use App\Models\User;
 use App\Models\RawMaterial;
+use App\Models\User;
 
 class RawMaterialPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner', 'purchasing']);
     }
 
     public function view(User $user, RawMaterial $rawMaterial): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner', 'purchasing']);
     }
 
     public function create(User $user): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner', 'purchasing']);
     }
 
     public function update(User $user, RawMaterial $rawMaterial): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner', 'purchasing']);
     }
 
     public function delete(User $user, RawMaterial $rawMaterial): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner']);
     }
 
     public function restore(User $user, RawMaterial $rawMaterial): bool
@@ -41,9 +41,5 @@ class RawMaterialPolicy
     {
         return $user->hasRole('super_admin');
     }
-
-    public function adjust(User $user): bool
-    {
-        return $user->hasAnyRole(['super_admin', 'owner', 'stock_manager']);
-    }
 }
+

@@ -170,7 +170,7 @@ class TransactionResource extends Resource
     public static function generateReceiptHtml(Transaction $record): string
     {
         $record->load(['items', 'payments', 'user', 'cashRegister', 'branch']);
-        $branchName = $record->branch?->name ?? "KOPI KOPERASI SYARIAH";
+        $branchName = $record->branch?->name ?? "BRANCH 1";
         $branchAddress = $record->branch?->address ?? "Kantor Pusat Koperasi, Lantai 1";
         
         $itemsHtml = '';

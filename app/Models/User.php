@@ -65,7 +65,7 @@ class User extends Authenticatable implements FilamentUser
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->hasAnyRole(['super_admin', 'owner', 'cashier', 'stock_manager']);
+        return $this->hasAnyRole(['super_admin', 'owner', 'finance', 'purchasing', 'cashier']);
     }
 
     public function branch(): \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -73,3 +73,4 @@ class User extends Authenticatable implements FilamentUser
         return $this->belongsTo(\App\Models\Branch::class);
     }
 }
+

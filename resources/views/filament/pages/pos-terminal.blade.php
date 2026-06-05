@@ -16,9 +16,13 @@
             
             <div class="flex items-center gap-6">
                 @if($hasActiveRegister && !$isRegisterExpired)
-                    <div class="hidden md:flex items-center gap-2 text-sm bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 px-3 py-1.5 rounded-full border border-primary-100 dark:border-primary-800">
-                        <x-heroicon-s-check-circle class="w-4 h-4" />
-                        <span class="font-medium">Register: <strong>{{ $registerCode }}</strong></span>
+                    <div class="flex items-center gap-3">
+                        <div class="hidden md:flex items-center gap-2 text-sm bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 px-3 py-1.5 rounded-full border border-primary-100 dark:border-primary-800">
+                            <x-heroicon-s-check-circle class="w-4 h-4" />
+                            <span class="font-medium">Register: <strong>{{ $registerCode }}</strong></span>
+                        </div>
+                        
+                        {{ $this->getAction('closeRegister') }}
                     </div>
                 @endif
                 <div class="flex items-center gap-2">

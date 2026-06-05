@@ -24,28 +24,22 @@ class UserSeeder extends Seeder
                 'role'     => 'owner',
             ],
             [
+                'name'     => 'Finance Manager',
+                'email'    => 'finance@pos.test',
+                'password' => Hash::make('password'),
+                'role'     => 'finance',
+            ],
+            [
+                'name'     => 'Purchasing Staff',
+                'email'    => 'purchasing@pos.test',
+                'password' => Hash::make('password'),
+                'role'     => 'purchasing',
+            ],
+            [
                 'name'     => 'Kasir Ali',
                 'email'    => 'ali@pos.test',
                 'password' => Hash::make('password'),
                 'role'     => 'cashier',
-            ],
-            [
-                'name'     => 'Kasir Budi',
-                'email'    => 'budi@pos.test',
-                'password' => Hash::make('password'),
-                'role'     => 'cashier',
-            ],
-            [
-                'name'     => 'Supervisor SPV',
-                'email'    => 'spv@pos.test',
-                'password' => Hash::make('password'),
-                'role'     => 'supervisor',
-            ],
-            [
-                'name'     => 'Stock Manager',
-                'email'    => 'stock@pos.test',
-                'password' => Hash::make('password'),
-                'role'     => 'stock_manager',
             ],
         ];
 

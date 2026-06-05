@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Account extends Model
 {
     protected $fillable = [
+        'parent_id',
         'code',
         'name',
         'type',
@@ -23,5 +24,15 @@ class Account extends Model
     public function journalItems(): HasMany
     {
         return $this->hasMany(JournalEntryItem::class);
+    }
+
+    public function parent(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Account::class, 'parent_id');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->hasMany(Account::class, 'parent_id');
     }
 }

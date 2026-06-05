@@ -9,12 +9,12 @@ class ProductPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'cashier', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner', 'purchasing', 'cashier', 'finance']);
     }
 
     public function view(User $user, Product $product): bool
     {
-        return $user->hasAnyRole(['super_admin', 'owner', 'cashier', 'stock_manager']);
+        return $user->hasAnyRole(['super_admin', 'owner', 'purchasing', 'cashier', 'finance']);
     }
 
     public function create(User $user): bool
@@ -42,3 +42,4 @@ class ProductPolicy
         return $user->hasRole('super_admin');
     }
 }
+

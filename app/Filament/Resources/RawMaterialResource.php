@@ -23,7 +23,11 @@ class RawMaterialResource extends Resource
 
     public static function getNavigationBadge(): ?string
     {
-        $count = RawMaterial::where('is_active', true)
+        $branchId = \App\Helpers\BranchSessionHelper::getActiveBranchId();
+        if (!$branchId) return null;
+
+        $count = \Illuminate\Support\Facades\DB::table('branch_raw_material')
+            ->where('branch_id', $branchId)
             ->whereColumn('stock_qty', '<', 'min_stock_qty')
             ->count();
 
@@ -138,17 +142,19 @@ class RawMaterialResource extends Resource
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('stock_qty')
-                    ->label('Stok')
+                    ->label('Stok (Cabang)')
+                    ->getStateUsing(fn (RawMaterial $record) => $record->stockForBranch(\App\Helpers\BranchSessionHelper::getActiveBranchId()))
                     ->numeric(4)
-                    ->sortable()
-                    ->color(fn (RawMaterial $r) => $r->isLowStock() ? 'danger' : 'success'),
+                    ->color(fn (RawMaterial $r) => $r->isLowStockForBranch(\App\Helpers\BranchSessionHelper::getActiveBranchId()) ? 'danger' : 'success'),
 
                 Tables\Columns\TextColumn::make('min_stock_qty')
-                    ->label('Min. Stok')
+                    ->label('Min. Stok (Cabang)')
+                    ->getStateUsing(fn (RawMaterial $record) => $record->minStockForBranch(\App\Helpers\BranchSessionHelper::getActiveBranchId()))
                     ->numeric(4),
 
                 Tables\Columns\TextColumn::make('cost_per_unit')
-                    ->label('Harga Pokok (HPP)/Satuan')
+                    ->label('HPP (Cabang)')
+                    ->getStateUsing(fn (RawMaterial $record) => $record->costForBranch(\App\Helpers\BranchSessionHelper::getActiveBranchId()))
                     ->money('IDR')
                     ->sortable(),
 
@@ -165,8 +171,16 @@ class RawMaterialResource extends Resource
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')->label('Aktif'),
                 Tables\Filters\Filter::make('low_stock')
-                    ->label('Stok Rendah')
-                    ->query(fn ($query) => $query->whereColumn('stock_qty', '<', 'min_stock_qty')),
+                    ->label('Stok Rendah (Cabang)')
+                    ->query(function ($query) {
+                        $branchId = \App\Helpers\BranchSessionHelper::getActiveBranchId();
+                        if ($branchId) {
+                            $query->whereHas('branches', function ($q) use ($branchId) {
+                                $q->where('branch_id', $branchId)
+                                  ->whereColumn('branch_raw_material.stock_qty', '<', 'branch_raw_material.min_stock_qty');
+                            });
+                        }
+                    }),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

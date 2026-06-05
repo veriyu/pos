@@ -19,6 +19,11 @@ class BranchResource extends Resource
     protected static ?string $navigationLabel = 'Cabang / Unit Usaha';
     protected static ?int $navigationSort = 4;
 
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole(['super_admin', 'owner']);
+    }
+
     public static function form(Form $form): Form
     {
         return $form
@@ -30,7 +35,7 @@ class BranchResource extends Resource
                             ->label('Nama Cabang / Unit')
                             ->required()
                             ->maxLength(255)
-                            ->placeholder('Contoh: KOPI KOPERASI SYARIAH'),
+                            ->placeholder('Contoh: BRANCH 1'),
                         
                         Forms\Components\TextInput::make('code')
                             ->label('Kode Unik Cabang')

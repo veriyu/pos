@@ -64,3 +64,4 @@ class AdminPanelProvider extends PanelProvider
             ]);
     }
 }
+

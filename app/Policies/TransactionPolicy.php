@@ -41,3 +41,4 @@ class TransactionPolicy
         return $user->hasRole('super_admin');
     }
 }
+

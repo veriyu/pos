@@ -76,6 +76,9 @@ class PurchaseService
                 $this->recalculateCost($purchase->branch_id, $item->raw_material_id);
             }
 
+            // Record Journal Entry
+            app(\App\Services\AccountingService::class)->generateJournalForPurchase($purchase);
+
             return $purchase;
         });
     }

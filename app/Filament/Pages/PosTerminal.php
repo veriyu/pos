@@ -23,10 +23,16 @@ class PosTerminal extends Page
     protected static ?string $navigationIcon = 'heroicon-o-computer-desktop';
     protected static ?string $navigationGroup = 'Kasir';
     protected static ?string $navigationLabel = 'POS Terminal';
+    protected static ?string $title = 'Mesin Kasir (POS)';
     protected static ?int $navigationSort = 1;
     protected static string $view = 'filament.pages.pos-terminal';
     protected static string $layout = 'filament-panels::components.layout.base';
     
+    public static function canAccess(): bool
+    {
+        return auth()->user()->hasAnyRole(['super_admin', 'owner', 'cashier']);
+    }
+
     public static string | array $routeMiddleware = [
         \App\Http\Middleware\EnsureRegisterNotExpired::class,
     ];
@@ -370,3 +376,4 @@ class PosTerminal extends Page
         ];
     }
 }
+

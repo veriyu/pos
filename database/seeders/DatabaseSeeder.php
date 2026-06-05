@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             RawMaterialSeeder::class,
             ProductSeeder::class,
             AccountSeeder::class,
+            SupplierSeeder::class,
         ]);
     }
 }
