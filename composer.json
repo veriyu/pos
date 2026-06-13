@@ -12,6 +12,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
+        "bezhansalleh/filament-language-switch": "*",
         "filament/filament": "^3.3",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10",

@@ -15,9 +15,20 @@ class ProfitLossReport extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Laba Rugi';
-    protected static ?string $title = 'Laporan Laba Rugi';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.profit_loss_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.profit_loss_report');
+    }
     protected static ?int $navigationSort = 3;
     protected static string $view = 'filament.pages.reports.profit-loss-report';
 

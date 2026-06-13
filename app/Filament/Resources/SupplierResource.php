@@ -18,8 +18,25 @@ class SupplierResource extends Resource
     protected static ?string $model = Supplier::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-truck';
-    protected static ?string $navigationGroup = 'Pembelian';
-    protected static ?string $navigationLabel = 'Supplier';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.pembelian');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.supplier');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.supplier');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.suppliers');
+    }
     protected static ?int $navigationSort = 1;
 
     public static function canAccess(): bool

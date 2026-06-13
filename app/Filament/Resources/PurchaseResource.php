@@ -31,8 +31,25 @@ class PurchaseResource extends Resource
     protected static ?string $model = Purchase::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
-    protected static ?string $navigationGroup = 'Pembelian';
-    protected static ?string $navigationLabel = 'Daftar Pembelian';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.pembelian');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.purchase');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.purchase');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.purchases');
+    }
     protected static ?int $navigationSort = 2;
 
     public static function canAccess(): bool

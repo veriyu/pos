@@ -9,7 +9,10 @@ use Illuminate\Support\Carbon;
 
 class SalesChartWidget extends ChartWidget
 {
-    protected static ?string $heading = 'Grafik Tren Penjualan (15 Hari Terakhir)';
+    public function getHeading(): ?string
+    {
+        return __('dashboard.sales_chart.heading');
+    }
     protected static ?int $sort = 2;
     protected int | string | array $columnSpan = 'full';
 
@@ -41,7 +44,7 @@ class SalesChartWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Total Omset Penjualan (Rp)',
+                    'label' => __('dashboard.sales_chart.label'),
                     'data' => $data,
                     'borderColor' => '#0ea5e9',
                     'backgroundColor' => 'rgba(14, 165, 233, 0.1)',

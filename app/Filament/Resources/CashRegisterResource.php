@@ -16,8 +16,25 @@ class CashRegisterResource extends Resource
 {
     protected static ?string $model = CashRegister::class;
     protected static ?string $navigationIcon  = 'heroicon-o-computer-desktop';
-    protected static ?string $navigationGroup = 'Kasir';
-    protected static ?string $navigationLabel = 'Cash Register';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.kasir');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.cash_register');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.cash_register');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.cash_registers');
+    }
     protected static ?int    $navigationSort  = 1;
 
     public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder

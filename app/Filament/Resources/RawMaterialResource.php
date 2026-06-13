@@ -17,8 +17,25 @@ class RawMaterialResource extends Resource
 {
     protected static ?string $model = RawMaterial::class;
     protected static ?string $navigationIcon  = 'heroicon-o-beaker';
-    protected static ?string $navigationGroup = 'Bahan Baku';
-    protected static ?string $navigationLabel = 'Bahan Baku';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.bahan_baku');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.raw_material');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.raw_material');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.raw_materials');
+    }
     protected static ?int    $navigationSort  = 1;
 
     public static function getNavigationBadge(): ?string

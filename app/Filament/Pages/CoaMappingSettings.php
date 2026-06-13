@@ -12,9 +12,20 @@ use Filament\Notifications\Notification;
 class CoaMappingSettings extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-cog-8-tooth';
-    protected static ?string $navigationGroup = 'Keuangan';
-    protected static ?string $navigationLabel = 'Mapping COA';
-    protected static ?string $title = 'Pengaturan Mapping COA';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.keuangan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.coa_mapping');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.coa_mapping');
+    }
     protected static string $view = 'filament.pages.coa-mapping-settings';
 
     public static function canAccess(): bool

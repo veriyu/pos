@@ -34,10 +34,10 @@ class AdminPanelProvider extends PanelProvider
                 'gray'    => Color::Slate,
             ])
             ->navigationGroups([
-                NavigationGroup::make('Katalog'),
-                NavigationGroup::make('Bahan Baku'),
-                NavigationGroup::make('Kasir'),
-                NavigationGroup::make('Laporan'),
+                NavigationGroup::make(__('navigation.groups.katalog')),
+                NavigationGroup::make(__('navigation.groups.bahan_baku')),
+                NavigationGroup::make(__('navigation.groups.kasir')),
+                NavigationGroup::make(__('navigation.groups.laporan')),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')

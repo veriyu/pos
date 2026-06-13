@@ -20,8 +20,25 @@ class TransactionResource extends Resource
 {
     protected static ?string $model = Transaction::class;
     protected static ?string $navigationIcon  = 'heroicon-o-receipt-refund';
-    protected static ?string $navigationGroup = 'Kasir';
-    protected static ?string $navigationLabel = 'Transaksi';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.kasir');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.transaction');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.transaction');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.transactions');
+    }
     protected static ?int    $navigationSort  = 2;
 
     public static function getEloquentQuery(): \Illuminate\Database\Eloquent\Builder

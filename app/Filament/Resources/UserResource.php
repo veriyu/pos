@@ -16,8 +16,25 @@ class UserResource extends Resource
     protected static ?string $model = User::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-users';
-    protected static ?string $navigationGroup = 'Kasir';
-    protected static ?string $navigationLabel = 'Staff / Pengguna';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.kasir');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.user');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.user');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.users');
+    }
     protected static ?int $navigationSort = 5;
 
     public static function form(Form $form): Form

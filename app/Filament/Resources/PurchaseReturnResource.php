@@ -18,8 +18,25 @@ class PurchaseReturnResource extends Resource
     protected static ?string $model = PurchaseReturn::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-arrow-uturn-left';
-    protected static ?string $navigationGroup = 'Pembelian';
-    protected static ?string $navigationLabel = 'Retur Pembelian';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.pembelian');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.purchase_return');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.purchase_return');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.purchase_returns');
+    }
     protected static ?int $navigationSort = 3;
 
     public static function canAccess(): bool

@@ -1,5 +1,5 @@
 <x-filament-widgets::widget>
-    <x-filament::section heading="🖥️ Register Kasir Aktif (Sedang Berjalan)">
+    <x-filament::section heading="🖥️ {{ __('dashboard.active_registers.heading') }}">
         @php
             $activeRegisters = $this->getActiveRegisters();
         @endphp
@@ -16,23 +16,23 @@
                                 <div class="text-[10px] text-gray-500 font-medium mb-1">{{ $reg['branch_name'] }}</div>
                                 <span class="text-xs font-mono text-primary-600 dark:text-primary-400 font-semibold">{{ $reg['register_code'] }}</span>
                             </div>
-                            <x-filament::badge color="success" class="animate-pulse">AKTIF</x-filament::badge>
+                            <x-filament::badge color="success" class="animate-pulse">{{ __('dashboard.active_registers.active') }}</x-filament::badge>
                         </div>
 
                         <div class="border-t border-gray-100 dark:border-gray-700 pt-2 grid grid-cols-2 gap-2 text-xs">
                             <div>
-                                <span class="text-gray-500 block">Modal Awal:</span>
+                                <span class="text-gray-500 block">{{ __('dashboard.active_registers.opening_cash') }}</span>
                                 <span class="font-bold text-gray-800 dark:text-gray-200">Rp {{ number_format($reg['opening_cash'], 0, ',', '.') }}</span>
                             </div>
                             <div>
-                                <span class="text-gray-500 block">Tunai Terdaftar:</span>
+                                <span class="text-gray-500 block">{{ __('dashboard.active_registers.registered_cash') }}</span>
                                 <span class="font-bold text-success-600">Rp {{ number_format($reg['total_cash_sales'], 0, ',', '.') }}</span>
                             </div>
                         </div>
 
                         <div class="text-[10px] text-gray-400 flex items-center gap-1 font-mono pt-1">
                             <x-heroicon-o-clock class="w-3.5 h-3.5" />
-                            <span>Dibuka Sejak: {{ $reg['opened_at'] }}</span>
+                            <span>{{ __('dashboard.active_registers.opened_since') }} {{ $reg['opened_at'] }}</span>
                         </div>
                     </div>
                 @endforeach
@@ -40,7 +40,7 @@
         @else
             <div class="py-8 text-center text-gray-400 flex flex-col items-center justify-center gap-2">
                 <x-heroicon-o-computer-desktop class="w-6 h-6 opacity-40 text-gray-400" />
-                <span class="text-sm">Tidak ada shift kasir yang sedang aktif saat ini.</span>
+                <span class="text-sm">{{ __('dashboard.active_registers.no_active_shift') }}</span>
             </div>
         @endif
     </x-filament::section>

@@ -21,9 +21,20 @@ use Illuminate\Support\HtmlString;
 class PosTerminal extends Page
 {
     protected static ?string $navigationIcon = 'heroicon-o-computer-desktop';
-    protected static ?string $navigationGroup = 'Kasir';
-    protected static ?string $navigationLabel = 'POS Terminal';
-    protected static ?string $title = 'Mesin Kasir (POS)';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.kasir');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.pos_terminal');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.pos_terminal');
+    }
     protected static ?int $navigationSort = 1;
     protected static string $view = 'filament.pages.pos-terminal';
     protected static string $layout = 'filament-panels::components.layout.base';
@@ -154,7 +165,7 @@ class PosTerminal extends Page
     public function openRegisterAction(): Action
     {
         return Action::make('openRegister')
-            ->label('Buka Register Sekarang')
+            ->label(__('pos.terminal.open_register_btn'))
             ->color('primary')
             ->icon('heroicon-o-banknotes')
             ->size('lg')

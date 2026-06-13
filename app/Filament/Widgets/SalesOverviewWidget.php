@@ -50,18 +50,18 @@ class SalesOverviewWidget extends BaseWidget
             ->count();
 
         return [
-            Stat::make('Penjualan Hari Ini', 'Rp ' . number_format($todaySales, 0, ',', '.'))
-                ->description("{$todayCount} Transaksi Sukses")
+            Stat::make(__('dashboard.sales_overview.today_sales'), 'Rp ' . number_format($todaySales, 0, ',', '.'))
+                ->description("{$todayCount} " . __('dashboard.sales_overview.successful_transactions'))
                 ->descriptionIcon('heroicon-m-shopping-bag')
                 ->color('success'),
 
-            Stat::make('Penjualan Minggu Ini', 'Rp ' . number_format($weekSales, 0, ',', '.'))
-                ->description("{$weekCount} Transaksi Sukses")
+            Stat::make(__('dashboard.sales_overview.week_sales'), 'Rp ' . number_format($weekSales, 0, ',', '.'))
+                ->description("{$weekCount} " . __('dashboard.sales_overview.successful_transactions'))
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color('primary'),
 
-            Stat::make('Penjualan Bulan Ini', 'Rp ' . number_format($monthSales, 0, ',', '.'))
-                ->description("{$monthCount} Transaksi Sukses")
+            Stat::make(__('dashboard.sales_overview.month_sales'), 'Rp ' . number_format($monthSales, 0, ',', '.'))
+                ->description("{$monthCount} " . __('dashboard.sales_overview.successful_transactions'))
                 ->descriptionIcon('heroicon-m-presentation-chart-bar')
                 ->color('info'),
         ];

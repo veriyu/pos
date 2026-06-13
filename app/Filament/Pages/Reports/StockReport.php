@@ -17,8 +17,20 @@ class StockReport extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon  = 'heroicon-o-presentation-chart-line';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Laporan Stok & Pemakaian';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.stock_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.stock_report');
+    }
     protected static ?int    $navigationSort  = 4;
     protected static string  $view = 'filament.pages.reports.stock-report';
 

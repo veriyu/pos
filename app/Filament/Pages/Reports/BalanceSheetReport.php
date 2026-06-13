@@ -15,9 +15,20 @@ class BalanceSheetReport extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-scale';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Neraca';
-    protected static ?string $title = 'Laporan Neraca (Balance Sheet)';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.balance_sheet_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.balance_sheet_report');
+    }
     protected static ?int $navigationSort = 4;
     protected static string $view = 'filament.pages.reports.balance-sheet-report';
 

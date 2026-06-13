@@ -5,14 +5,14 @@
                 <x-heroicon-o-building-storefront class="w-8 h-8" />
             </div>
             <div>
-                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Pusat Kendali Multi-Cabang</h3>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Pilih cabang aktif untuk menyaring seluruh visualisasi data, grafik, dan laporan keuangan.</p>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ __('dashboard.branch_switcher.title') }}</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">{{ __('dashboard.branch_switcher.description') }}</p>
             </div>
         </div>
         <div class="w-full md:w-72">
             <x-filament::input.wrapper>
                 <x-filament::input.select wire:model.live="activeBranchId" class="font-bold text-gray-900 dark:text-white">
-                    <option value="all">🌐 Semua Cabang (Konsolidasi)</option>
+                    <option value="all">🌐 {{ __('dashboard.branch_switcher.all_branches') }}</option>
                     @foreach($this->getBranches() as $id => $name)
                         <option value="{{ $id }}">🏢 {{ $name }}</option>
                     @endforeach

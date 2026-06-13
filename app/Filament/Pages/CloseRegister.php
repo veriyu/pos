@@ -18,8 +18,20 @@ class CloseRegister extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-lock-closed';
-    protected static ?string $navigationGroup = 'Kasir';
-    protected static ?string $navigationLabel = 'Tutup Shift';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.kasir');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.close_register');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.close_register');
+    }
     protected static ?int $navigationSort = 2;
     protected static string $view = 'filament.pages.close-register';
 

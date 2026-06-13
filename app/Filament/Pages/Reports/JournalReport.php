@@ -16,9 +16,20 @@ class JournalReport extends Page implements HasTable
     use InteractsWithTable;
 
     protected static ?string $navigationIcon = 'heroicon-o-document-text';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Jurnal Transaksi';
-    protected static ?string $title = 'Laporan Transaksi Jurnal';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.journal_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.journal_report');
+    }
     protected static ?int $navigationSort = 1;
     protected static string $view = 'filament.pages.reports.journal-report';
 

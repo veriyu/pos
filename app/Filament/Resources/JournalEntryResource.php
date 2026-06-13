@@ -19,8 +19,25 @@ class JournalEntryResource extends Resource
     protected static ?string $model = JournalEntry::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-book-open';
-    protected static ?string $navigationGroup = 'Keuangan';
-    protected static ?string $navigationLabel = 'Jurnal Transaksi';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.keuangan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.journal_entry');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.journal_entry');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.journal_entries');
+    }
     protected static ?int $navigationSort = 2;
 
     public static function canAccess(): bool
@@ -28,8 +45,8 @@ class JournalEntryResource extends Resource
         return auth()->user()->hasAnyRole(['super_admin', 'owner', 'finance']);
     }
 
-    protected static ?string $modelLabel = 'Jurnal Keuangan';
-    protected static ?string $pluralModelLabel = 'Jurnal Keuangan';
+
+
 
     public static function canCreate(): bool
     {

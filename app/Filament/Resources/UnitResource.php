@@ -18,13 +18,31 @@ class UnitResource extends Resource
     protected static ?string $model = Unit::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-scale';
-    protected static ?string $navigationGroup = 'Master Data';
+
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.master_data');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.unit');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.unit');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.units');
+    }
 
     public static function canAccess(): bool
     {
         return auth()->user()->hasAnyRole(['super_admin', 'owner', 'purchasing', 'cashier', 'finance']);
     }
-    protected static ?string $navigationLabel = 'Satuan (Unit)';
     protected static ?int $navigationSort = 3;
 
     public static function form(Form $form): Form

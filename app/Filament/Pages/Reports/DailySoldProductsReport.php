@@ -16,8 +16,20 @@ class DailySoldProductsReport extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon  = 'heroicon-o-shopping-cart';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Produk Terjual';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.daily_sold_products_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.daily_sold_products_report');
+    }
     protected static ?int    $navigationSort  = 3;
     protected static string  $view = 'filament.pages.reports.daily-sold-products-report';
 

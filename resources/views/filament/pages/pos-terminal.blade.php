@@ -57,9 +57,9 @@
                         <div class="w-24 h-24 mb-6 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-primary-900/40 dark:to-primary-800/20 rounded-full flex items-center justify-center">
                             <x-heroicon-o-banknotes class="w-12 h-12 text-primary-600 dark:text-primary-400" />
                         </div>
-                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">Mulai Shift Anda</h2>
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-3">{{ __('pos.terminal.start_shift') }}</h2>
                         <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-sm mx-auto">
-                            Buka register terlebih dahulu untuk mencatat saldo awal dan menerima transaksi.
+                            {{ __('pos.terminal.open_register_desc') }}
                         </p>
                         {{ $this->getAction('openRegister') }}
                     </div>

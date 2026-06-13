@@ -14,14 +14,31 @@ class ProductCategoryResource extends Resource
 {
     protected static ?string $model = ProductCategory::class;
     protected static ?string $navigationIcon  = 'heroicon-o-tag';
-    protected static ?string $navigationGroup = 'Master Data';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.master_data');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.product_category');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.product_category');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.product_categories');
+    }
     
     public static function canAccess(): bool
     {
         return auth()->user()->hasAnyRole(['super_admin', 'owner', 'purchasing', 'cashier', 'finance']);
     }
 
-    protected static ?string $navigationLabel = 'Kategori';
     protected static ?int    $navigationSort  = 2;
 
     public static function form(Form $form): Form

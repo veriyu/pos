@@ -16,8 +16,25 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
     protected static ?string $navigationIcon  = 'heroicon-o-shopping-bag';
-    protected static ?string $navigationGroup = 'Katalog';
-    protected static ?string $navigationLabel = 'Produk';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.katalog');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.product');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.product');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.products');
+    }
     protected static ?int    $navigationSort  = 1;
 
     public static function form(Form $form): Form

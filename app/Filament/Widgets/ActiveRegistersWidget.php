@@ -22,8 +22,8 @@ class ActiveRegistersWidget extends Widget
             ->orderBy('opened_at', 'desc')
             ->get()
             ->map(fn ($r) => [
-                'cashier_name' => $r->user->name ?? 'Kasir',
-                'branch_name' => $r->branch->name ?? 'Pusat',
+                'cashier_name' => $r->user->name ?? __('dashboard.active_registers.cashier'),
+                'branch_name' => $r->branch->name ?? __('dashboard.active_registers.hq'),
                 'register_code' => $r->register_code,
                 'opening_cash' => (float) $r->opening_cash,
                 'opened_at' => $r->opened_at->format('d M Y H:i'),

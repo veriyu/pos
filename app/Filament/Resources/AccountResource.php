@@ -16,10 +16,26 @@ class AccountResource extends Resource
     protected static ?string $model = Account::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationGroup = 'Keuangan';
-    protected static ?string $navigationLabel = 'Master COA';
-    protected static ?string $modelLabel = 'Akun (COA)';
-    protected static ?string $pluralModelLabel = 'Master COA';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.keuangan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.account');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.account');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.accounts');
+    }
+
     protected static ?int $navigationSort = 0;
 
     public static function canAccess(): bool

@@ -14,8 +14,20 @@ class DailyRegisterReport extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon  = 'heroicon-o-computer-desktop';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Laporan Register';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.daily_register_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.daily_register_report');
+    }
     protected static ?int    $navigationSort  = 2;
     protected static string  $view = 'filament.pages.reports.daily-register-report';
 

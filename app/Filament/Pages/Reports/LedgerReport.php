@@ -16,9 +16,20 @@ class LedgerReport extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon = 'heroicon-o-book-open';
-    protected static ?string $navigationGroup = 'Laporan';
-    protected static ?string $navigationLabel = 'Buku Besar';
-    protected static ?string $title = 'Laporan Buku Besar (Ledger)';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.laporan');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.ledger_report');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.ledger_report');
+    }
     protected static ?int $navigationSort = 2;
     protected static string $view = 'filament.pages.reports.ledger-report';
 

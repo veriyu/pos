@@ -20,9 +20,20 @@ class StockOpname extends Page implements HasForms
     use InteractsWithForms;
 
     protected static ?string $navigationIcon  = 'heroicon-o-clipboard-document-check';
-    protected static ?string $navigationGroup = 'Bahan Baku';
-    protected static ?string $navigationLabel = 'Stock Opname';
-    protected static ?int    $navigationSort  = 3;
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.bahan_baku');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.pages.stock_opname');
+    }
+
+    public function getTitle(): string
+    {
+        return __('navigation.pages.stock_opname');
+    }
     protected static string  $view = 'filament.pages.stock-opname';
 
     protected function getHeaderActions(): array

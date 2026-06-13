@@ -15,8 +15,25 @@ class BranchResource extends Resource
     protected static ?string $model = Branch::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-storefront';
-    protected static ?string $navigationGroup = 'Kasir';
-    protected static ?string $navigationLabel = 'Cabang / Unit Usaha';
+    public static function getNavigationGroup(): ?string
+    {
+        return __('navigation.groups.kasir');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('navigation.resources.branch');
+    }
+
+    public static function getModelLabel(): string
+    {
+        return __('navigation.resources.branch');
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('navigation.resources.branches');
+    }
     protected static ?int $navigationSort = 4;
 
     public static function canAccess(): bool
